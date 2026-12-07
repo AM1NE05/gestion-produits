@@ -1,19 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import { Product, ProductDocument } from
+"./product.schema";
 @Injectable()
-export class ProductsService {
-    private products = [
-        { id: 1, name: 'Laptop', price: 2500 },
-        { id: 2, name: 'Souris', price: 40 },
-    ];
-    findAll() { return this.products; }
-    findOne(id: number) {
-        const p = this.products.find(x => x.id === id);
-        if (!p) {
-            throw new NotFoundException(`Product with ID ${id} not found`);
-        }
-        return p;
-    }
+export class productsService {
+constructor(
+@InjectModel(Product.name) private productModel:
+Model<ProductDocument>,
+) {}
+create(data: Product) {
+return this.productModel.create(data);
 }
-
- 
+}
